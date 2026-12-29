@@ -1,4 +1,5 @@
-set debuginfod enabled off
+set debuginfod enabled on
+set history size 100000
 
 source ~/repos/pwndbg/gdbinit.py
 

@@ -21,6 +21,9 @@ alias vd='vimdiff'
 alias grep='grep --color=auto'
 alias load='source ~/.bashrc'
 alias binextract='binwalk --dd=".*"'
+alias encrypt='7z a -p -mhe=on'
+alias llm7='ollama run qwen2.5-coder:7b'
+alias llm27='ollama run qwen3.6:27b-coding'
 
 alias db='docker build .'
 alias ddown='docker-compose stop'
@@ -176,19 +179,6 @@ function v() {
     fi
 }
 
-function r() {
-    ext=${1#*.}
-    if [ $ext = "java" ]
-    then
-        javac $1
-        java ${1%.*}
-    elif [ $ext = "scala" ]
-    then
-        scalac $1
-        scala ${1%.*}
-    fi
-}
-
 function xfind() {
     for file in `find . -name "*.$1"`; do grep $2 $file /dev/null; done
 }
@@ -265,6 +255,15 @@ function bincarve() {
     fi
 }
 
+function genpass() {
+    LC_ALL=C tr -dc 'A-Za-z0-9!@#$%^&*-_=+|:;,./?' < /dev/urandom | head -c 16
+    echo
+}
+
+function timeout() {
+    perl -e 'alarm shift; exec @ARGV' "$@";
+}
+
 # vim keybindings with selected ones from emacs
 set -o vi
 bind -m vi-command ".":insert-last-argument
@@ -281,4 +280,5 @@ fi
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 export FZF_DEFAULT_COMMAND='ag -l --path-to-ignore ~/.gitignore'
 export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+export OLLAMA_CONTEXT_LENGTH=65536
 

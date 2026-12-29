@@ -7,7 +7,6 @@ from Crypto.Util.number import bytes_to_long, getPrime, isPrime, long_to_bytes
 from collections import defaultdict
 from hashlib import sha256
 from math import gcd, log, sqrt
-from pwn import b64d, b64e
 
 def call(*commands):
     """ Runs the command in the console.

@@ -52,10 +52,10 @@ function _toolkit_install_macos() {
     brew install --cask audacity
     brew install --cask docker
     brew install --cask ghidra
+    brew install --cask ollama
     brew install --cask jdk-mission-control
     brew install --cask jumpcut
     brew install --cask licecap
-    brew install --cask lookaway
     brew install --cask paintbrush
     brew install --cask sage
     brew install --cask wireshark

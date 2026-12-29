@@ -2,3 +2,6 @@ set matchpairs+=<:>
 
 unmap m
 map m <Action>(AceAction)
+
+nnoremap -( <space>bi(<Esc>ea)<Esc>F(i
+

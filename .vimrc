@@ -93,6 +93,7 @@ nnoremap -` /````<CR>
 nnoremap -2 :set shiftwidth=2<CR>
 nnoremap -4 :set shiftwidth=4<CR>
 nnoremap -8 :set shiftwidth=8<CR>
+nnoremap -( <space>bi(<Esc>ea)<Esc>F(i
 nnoremap <Tab> <C-w>w
 nnoremap <S-Tab> <C-w>W
 
